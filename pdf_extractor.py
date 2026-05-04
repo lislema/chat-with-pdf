@@ -49,4 +49,6 @@ def get_pdf_id(filename: str, file_bytes: bytes) -> str:
     Returns:
         A 12-character hexadecimal MD5 digest of the file content.
     """
-    return hashlib.md5(file_bytes).hexdigest()[:12]
+    # MD5 is used here solely as a fast content fingerprint for deduplication,
+    # not for any cryptographic security purpose.
+    return hashlib.md5(file_bytes, usedforsecurity=False).hexdigest()[:12]

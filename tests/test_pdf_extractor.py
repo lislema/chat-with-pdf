@@ -28,7 +28,7 @@ def test_extract_text_empty_pdf(sample_pdf_bytes):
 def test_get_pdf_id_is_consistent():
     """Verify that get_pdf_id produces a stable MD5-based identifier."""
     data = b"hello world"
-    expected = hashlib.md5(data).hexdigest()[:12]
+    expected = hashlib.md5(data, usedforsecurity=False).hexdigest()[:12]
     assert get_pdf_id("doc.pdf", data) == expected
     assert get_pdf_id("doc.pdf", data) == expected
 
